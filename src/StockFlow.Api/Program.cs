@@ -1,9 +1,12 @@
-using System.Text.Json.Serialization;
 using StockFlow.Api.Endpoints;
 using StockFlow.Application;
+using StockFlow.Domain.Entities;
 using StockFlow.Infrastructure;
 using StockFlow.Infrastructure.Persistence;
 using StockFlow.Infrastructure.Persistence.Seeding;
+using System.Diagnostics;
+using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -48,16 +51,21 @@ if (args.Length > 0 && args[0] == "seed")
 
     if (orderCount > 0)
     {
+        var sw = Stopwatch.StartNew();
         await DbSeeder.SeedOrdersAsync(db, orderCount,
             (done, total) => Console.WriteLine($"Orders seeded: {done}/{total}"));
-        Console.WriteLine("Done.");
+        sw.Stop();
+
+        Console.WriteLine($"Done in {sw.Elapsed:hh\\:mm\\:ss}.");
+        Console.WriteLine($"Orders: {await db.Orders.CountAsync():N0}");
+        Console.WriteLine($"OrderItems: {await db.Set<OrderItem>().CountAsync():N0}");
     }
     return;
 }
 
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.MapOpenApi();   
 }
 
 app.UseHttpsRedirection();
