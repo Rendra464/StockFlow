@@ -1,12 +1,12 @@
 # Performance: Orders list
 
-Status: baseline measured (before indexes). "After" columns pending.
+Status: baseline measured (before additional indexes). "After" columns pending.
 
 ## Setup
 
 - Data: 501,000 orders, 1,502,113 order items (seeded with `seed 450000` on top of 51,000).
 - API: `dotnet run -c Release`, SQL Server 2025 in Docker.
-- Machine: <CPU>, <RAM>, Docker <version>, Docker memory <GB>.
+- Machine: Intel Core i5-10300H @ 2.50 GHz (4 cores, 8 threads), 15.8 GB RAM, Docker 29.9.3 (Docker Desktop, limit 8 CPUs and 7.49 GB memory).
 - Tool: `scripts/bench-orders.sh` (curl, 10 runs per scenario, median and worst).
 - Warm: 1 warm-up request per scenario, second full pass recorded.
 - Cold: first pass right after `docker compose restart sqlserver`, no warm-up.
@@ -18,6 +18,7 @@ Status: baseline measured (before indexes). "After" columns pending.
 - Combined: status=Completed, date range, sort totalAmount:desc, page 2 (34,030 rows).
 - Note: the first deep-page measurement right after seeding was 1522 ms median
   (cache not yet populated). It is not a cold-restart number.
+- The two BRD indexes on Orders, (Status, CreatedAt DESC) and (CustomerId, CreatedAt DESC), already existed when the baseline was measured (created in the Sprint 1 migration).
 
 ## Results
 
