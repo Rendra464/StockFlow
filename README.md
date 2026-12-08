@@ -155,7 +155,7 @@ Handlers talk to the database through `IAppDbContext` (no repository layer) and 
 | Tag | Scope | Status |
 | :--- | :--- | :--- |
 | `v0.0.1` | Foundation: solution, SQL Server, entities, migration | Done |
-| `v0.1` | Orders datatable with large dataset | In progress (Sprint 2 done) |
+| `v0.1` | Orders datatable with large dataset | In progress (Sprint 3 done) |
 | `v0.2` | Auth, master data, orders, and email | - |
 | `v0.3` | Hangfire, exports, and full Docker setup | - |
 | `v1.0` | Live on Azure with final README | - |
