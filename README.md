@@ -148,7 +148,7 @@ Handlers talk to the database through `IAppDbContext` (no repository layer) and 
 
 ## Documentation
 
-* [Business Requirements Document (BRD)](docs/StockFlow_Business_Requirements_Document__BRD_.pdf)
+* [Business Requirements Document (BRD)](docs/docs/StockFlow Business Requirements Document (BRD).pdf)
 
 ## Roadmap
 
